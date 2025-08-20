@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { VoiceActivation } from "@/components/VoiceActivation";
+import { VoiceActivationMultilingual } from "@/components/VoiceActivationMultilingual";
+import { LanguageSelector } from "@/components/LanguageSelector";
 import { FeatureCard } from "@/components/FeatureCard";
 import { 
   Heart, 
@@ -9,11 +11,14 @@ import {
   Brain, 
   MessageCircle,
   ArrowRight,
-  Sparkles
+  Sparkles,
+  Globe
 } from "lucide-react";
-import heroImage from "@/assets/hero-support.jpg";
+import heroImage from "@/assets/hero-diverse-sa.jpg";
 
 const Index = () => {
+  const [selectedLanguage, setSelectedLanguage] = useState("en");
+
   const features = [
     {
       icon: MessageCircle,
@@ -21,9 +26,14 @@ const Index = () => {
       description: "Simply say \"Hey I'm Here\" to start a conversation with your personal mental health companion."
     },
     {
+      icon: Globe,
+      title: "11 South African Languages",
+      description: "Communicate in your preferred language - English, Afrikaans, isiZulu, isiXhosa, and 7 other official SA languages."
+    },
+    {
       icon: Users,
-      title: "Personalized for You",
-      description: "Tailored conversations based on your age, gender, and personal preferences for maximum comfort."
+      title: "Culturally Sensitive",
+      description: "Tailored conversations that respect South Africa's diverse cultures, ages, and personal backgrounds."
     },
     {
       icon: Heart,
@@ -86,8 +96,8 @@ const Index = () => {
                   is someone who listens
                 </h1>
                 <p className="text-xl text-muted-foreground leading-relaxed">
-                  I'm Here is a voice-activated mental health companion providing emotional support, 
-                  crisis alerts, and personalized guidance for all ages and backgrounds.
+                  I'm Here is a voice-activated mental health companion for all South Africans, 
+                  supporting you in any of our 11 official languages with culturally sensitive care.
                 </p>
               </div>
               
@@ -106,12 +116,18 @@ const Index = () => {
               <div className="relative">
                 <img 
                   src={heroImage} 
-                  alt="People connected through digital mental health support"
+                  alt="Diverse South African people connected through mental health support"
                   className="rounded-2xl shadow-soft w-full max-w-md"
                 />
                 <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2">
-                  <VoiceActivation />
+                  <VoiceActivationMultilingual selectedLanguage={selectedLanguage} />
                 </div>
+              </div>
+              <div className="w-full max-w-sm">
+                <LanguageSelector 
+                  selectedLanguage={selectedLanguage}
+                  onLanguageChange={setSelectedLanguage}
+                />
               </div>
             </div>
           </div>
@@ -123,11 +139,11 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Comprehensive Mental Health Support
+              Comprehensive Mental Health Support for All South Africans
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Advanced AI technology meets compassionate care to provide the support you need, 
-              when you need it most.
+              Advanced AI technology meets Ubuntu philosophy - providing culturally sensitive support 
+              in your language, respecting our diverse rainbow nation.
             </p>
           </div>
           
@@ -163,7 +179,7 @@ const Index = () => {
               </div>
               <h3 className="text-xl font-semibold">Activate</h3>
               <p className="text-muted-foreground">
-                Say "Hey I'm Here" or tap to start a conversation with your AI companion.
+                Say "Hey I'm Here" in any of our 11 official languages or tap to start your conversation.
               </p>
             </div>
             
@@ -173,7 +189,7 @@ const Index = () => {
               </div>
               <h3 className="text-xl font-semibold">Connect</h3>
               <p className="text-muted-foreground">
-                Share your thoughts, feelings, and concerns in a safe, judgment-free environment.
+                Share your thoughts in your home language in a safe, culturally respectful environment.
               </p>
             </div>
             
@@ -208,7 +224,7 @@ const Index = () => {
                 <span className="text-xl font-semibold">I'm Here</span>
               </div>
               <p className="text-sm text-muted-foreground">
-                Your trusted mental health companion, available 24/7 to provide support when you need it most.
+                Your trusted mental health companion for all South Africans, available 24/7 in your language.
               </p>
             </div>
             
